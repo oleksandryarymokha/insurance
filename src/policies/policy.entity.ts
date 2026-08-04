@@ -2,7 +2,7 @@ import { User } from "src/users/user.entity";
 import { InsuranceType } from "./enum/insurance-type.enum";
 import { Car } from "src/cars/car.entity";
 
-export class Polisy {
+export class Policy {
   id: number;
   insuranceType: InsuranceType;
   holder: User;
