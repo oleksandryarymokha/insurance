@@ -12,8 +12,8 @@ import {
 } from '@nestjs/common';
 import { Policy } from './policy.entity';
 import { User } from '../users/user.entity';
-import { InsuranceType } from './enum/insurance-type.enum';
-import { Role } from '../users/enum/role.enum';
+import { InsuranceType } from './enums/insurance-type.enum';
+import { Role } from '../users/enums/role.enum';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
