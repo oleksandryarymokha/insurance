@@ -1,6 +1,6 @@
-import { User } from "src/users/user.entity";
-import { InsuranceType } from "./enum/insurance-type.enum";
-import { Car } from "src/cars/car.entity";
+import { User } from '../users/user.entity';
+import { InsuranceType } from './enums/insurance-type.enum';
+import { Car } from '../cars/car.entity';
 
 export class Policy {
   id: number;
