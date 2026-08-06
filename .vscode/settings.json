@@ -1,0 +1,32 @@
+{
+  // Включаем поддержку Flat Config для ESLint v9
+  "eslint.useFlatConfig": true,
+
+  // Подсветка ошибок при вводе текста
+  "eslint.run": "onType",
+
+  // Сортировка подсказок: сначала точные совпадения по типам, а не всё подряд
+  "editor.suggestSelection": "first",
+  // Исправление ошибок ESLint при сохранении
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+
+  // UI Setting:
+    // TypeScript 7 > Experimental: Use Tsgo
+    "js/ts.experimental.useTsgo": true,
+  // Включение умных подсказок для путей к файлам (например, при импортах)
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  // Автозаполнение аргументов функций при выборе метода
+  "js/ts.suggest.completeFunctionCalls": true,
+  // Отключаем встроенную валидацию JS/TS, чтобы не дублировать ESLint
+  "js/ts.validate.enabled": true,
+  // Принудительно использовать одинарные кавычки при автоимпорте
+  "js/ts.preferences.quoteStyle": "single",
+  // Автоматическая подстановка импортов при выборе из списка
+  "js/ts.suggest.autoImports": true,
+  "js/ts.tsserver.maxMemory": 1072,
+  "js/ts.tsserver.automaticTypeAcquisition.enabled": true,
+  "js/ts.tsserver.checkNpmIsInstalled": true
+}
