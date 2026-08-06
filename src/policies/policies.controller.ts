@@ -1,8 +1,19 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseEnumPipe, ParseIntPipe, Patch, Post } from "@nestjs/common";
-import { Policy } from "./policy.entity";
-import { User } from "src/users/user.entity";
-import { InsuranceType } from "./enum/insurance-type.enum";
-import { Role } from "src/users/enum/role.enum";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import { Policy } from './policy.entity';
+import { User } from '../users/user.entity';
+import { InsuranceType } from './enum/insurance-type.enum';
+import { Role } from '../users/enum/role.enum';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -13,7 +24,7 @@ import { Role } from "src/users/enum/role.enum";
  * 5) В сигнатуре ф-и указать принимаемые параметры
  * 6) Навесить соответсвующие декораторы на параметры
  * 7) Если н-мо преобр. типы то добавить соотв-е Pipe
- * 8) В файле модуля передать декоратору объект со свойством controllers 
+ * 8) В файле модуля передать декоратору объект со свойством controllers
  *    массив с классом контроллера в качестве параметра вызова
  */
 @Controller('policies')
@@ -54,11 +65,8 @@ export class PoliciesController {
   }
 
   @Patch(':id')
-  @HttpCode(HttpStatus.NO_CONTENT )
-  update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() policy: Policy
-  ): void {
+  @HttpCode(HttpStatus.NO_CONTENT)
+  update(@Param('id', ParseIntPipe) id: number, @Body() policy: Policy): void {
     console.log(`Patched policy with id ${id}`);
     console.log(`Update New coverage ${policy.coverageInCents}`);
   }
@@ -68,5 +76,4 @@ export class PoliciesController {
   deleteUserById(@Param('id', ParseIntPipe) id: number): void {
     console.log(`Deleted policy with id ${id}`);
   }
-
 }

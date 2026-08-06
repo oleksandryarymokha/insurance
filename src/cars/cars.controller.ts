@@ -1,5 +1,16 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Patch, Post } from "@nestjs/common";
-import { Car } from "./car.entity";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import { Car } from './car.entity';
 
 @Controller('cars')
 export class CarsController {
@@ -9,7 +20,7 @@ export class CarsController {
     console.log(car);
     return car;
   }
-  
+
   @Get()
   @HttpCode(HttpStatus.OK)
   getAllCars(): Car[] {
@@ -33,11 +44,8 @@ export class CarsController {
 
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  updateCarById(
-      @Param('id', ParseIntPipe) id: number,
-      @Body() car: Car,
-    ): void {
-      console.log(`Updated car color ${car.color}, ${car.year} year, id ${id}`);
+  updateCarById(@Param('id', ParseIntPipe) id: number, @Body() car: Car): void {
+    console.log(`Updated car color ${car.color}, ${car.year} year, id ${id}`);
   }
 
   @Delete(':id')

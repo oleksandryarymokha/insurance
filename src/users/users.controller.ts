@@ -1,6 +1,18 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseEnumPipe, ParseIntPipe, Patch, Post } from "@nestjs/common";
-import { User } from "./user.entity";
-import { Role } from "./enum/role.enum";
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  ParseEnumPipe,
+  ParseIntPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import { User } from './user.entity';
+import { Role } from './enum/role.enum';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -11,7 +23,7 @@ import { Role } from "./enum/role.enum";
  * 5) В сигнатуре ф-и указать принимаемые параметры
  * 6) Навесить соответсвующие декораторы на параметры
  * 7) Если н-мо преобр. типы то добавить соотв-е Pipe
- * 8) В файле модуля передать декоратору объект со свойством controllers 
+ * 8) В файле модуля передать декоратору объект со свойством controllers
  *    массив с классом контроллера в качестве параметра вызова
  */
 @Controller('users')
@@ -47,11 +59,8 @@ export class UsersController {
   }
 
   @Patch(':id')
-  @HttpCode(HttpStatus.NO_CONTENT )
-  update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() user: User
-  ): void {
+  @HttpCode(HttpStatus.NO_CONTENT)
+  update(@Param('id', ParseIntPipe) id: number, @Body() user: User): void {
     console.log(`Patched user with id ${id}`);
     console.log(`New name ${user.name}`);
   }
