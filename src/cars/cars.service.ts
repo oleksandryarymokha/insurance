@@ -18,4 +18,14 @@ export class CarsService {
   async getCarById(id): Promise<Car | null> {
     return await this.repository.findById(id);
   }
+
+  async getActiveCarById(id: number): Promise<Car> {
+    const car: Car | null = await this.repository.findById(id);
+
+    if (!car || !car.active) {
+      throw Error();
+    }
+
+    return car;
+  }
 }

@@ -6,7 +6,8 @@ import { Repository } from 'typeorm';
 @Injectable()
 export class CarsRepository {
   constructor(
-    @InjectRepository(Car) private readonly repository: Repository<Car>,
+    @InjectRepository(Car)
+    private readonly repository: Repository<Car>,
   ) {}
 
   async save(car: Car): Promise<Car> {

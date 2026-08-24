@@ -1,12 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { UsersRepository } from './users.repository';
 import { User } from './user.entity';
+import { Role } from './enums/role.enum';
 
 @Injectable()
 export class UsersService {
   constructor(private readonly repository: UsersRepository) {}
 
   async create(user: User): Promise<User> {
+    user.role = Role.CUSTOMER;
+    user.active = true;
     return this.repository.save(user);
   }
 

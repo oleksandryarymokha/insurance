@@ -6,7 +6,8 @@ import { Injectable } from '@nestjs/common';
 @Injectable()
 export class UsersRepository {
   constructor(
-    @InjectRepository(User) private readonly repository: Repository<User>,
+    @InjectRepository(User)
+    private readonly repository: Repository<User>,
   ) {}
 
   async save(user: User): Promise<User> {

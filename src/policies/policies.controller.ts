@@ -14,6 +14,7 @@ import { Policy } from './policy.entity';
 import { User } from '../users/user.entity';
 import { InsuranceType } from './enums/insurance-type.enum';
 import { Role } from '../users/enums/role.enum';
+import { PoliciesService } from './policies.service';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -30,45 +31,35 @@ import { Role } from '../users/enums/role.enum';
 @Controller('policies')
 export class PoliciesController {
   // для начала реализовать CRUD операции с базой
+  constructor(private readonly service: PoliciesService) {}
 
   @Post()
-  create(@Body() policy: Policy): Policy {
+  create(@Body() policy: Policy): Promise<Policy> {
     // TODO: принять тело запроса и извлечь данные
-    return policy;
+    return this.service.create(policy);
   }
 
   @Get()
-  getAllPolicies(): Policy[] {
-    // TODO: запросить у сервиса всех пользователей
-    const policy = new Policy();
-    policy.insuranceType = InsuranceType.CASCO;
-    const kolia = new User();
-    kolia.name = 'Николай';
-    kolia.email = 'kolia@mail.com';
-    kolia.role = Role.CUSTOMER;
-    policy.holder = kolia;
-    return [policy, new Policy()];
+  async getAll(): Promise<Policy[]> {
+    return await this.service.getAllActivePolicies();
   }
 
   // GET localhost:3000/users?id=7 -> @Query('id', ParseIntPipe)
   // GET localhost:3000/users/7 -> предпочтительный для id @Param('id', ParseIntPipe)
   @Get(':id')
-  getPolicyById(@Param('id', ParseIntPipe) id: number): Policy {
-    const policy = new Policy();
-    policy.insuranceType = InsuranceType.CASCO;
-    const kolia = new User();
-    kolia.name = 'Николай';
-    kolia.email = 'kolia@mail.com';
-    kolia.role = Role.CUSTOMER;
-    policy.holder = kolia;
-    return policy;
+  async getPolicyById(@Param('id', ParseIntPipe) id: number): Promise<Policy> {
+    return await this.service.getActivePolicyById(id);
   }
 
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  update(@Param('id', ParseIntPipe) id: number, @Body() policy: Policy): void {
+  async update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() policy: Policy,
+  ): Promise<void> {
     console.log(`Patched policy with id ${id}`);
     console.log(`Update New coverage ${policy.coverageInCents}`);
+    await this.service.updatePolicyById(id, policy);
   }
 
   @Delete(':id')

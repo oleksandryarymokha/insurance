@@ -15,7 +15,15 @@ export class PoliciesRepository {
   }
 
   async findAllActive(): Promise<Policy[]> {
-    return this.repository.findBy({ active: true });
+    // метод findBy не умеет доставать из базы взаимосвязанные сущности
+    return this.repository.find({
+      where: {
+        active: true,
+      },
+      relations: {
+        cars: true,
+      },
+    });
   }
 
   async findById(id: number): Promise<Policy | null> {

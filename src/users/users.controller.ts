@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { User } from './user.entity';
 import { Role } from './enums/role.enum';
+import { UsersService } from './users.service';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -29,11 +30,13 @@ import { Role } from './enums/role.enum';
 @Controller('users')
 export class UsersController {
   // для начала реализовать CRUD операции с базой
+  constructor(private readonly service: UsersService) {}
 
   @Post()
-  create(@Body() user: User): User {
+  async create(@Body() user: User): Promise<User | void> {
     // TODO: принять тело запроса и извлечь данные
-    return user;
+    // return user;
+    await this.service.create(user);
   }
 
   @Get()
