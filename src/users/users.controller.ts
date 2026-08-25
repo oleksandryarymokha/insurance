@@ -36,7 +36,7 @@ export class UsersController {
   async create(@Body() user: User): Promise<User | void> {
     // TODO: принять тело запроса и извлечь данные
     // return user;
-    await this.service.create(user);
+    return await this.service.create(user);
   }
 
   @Get()

@@ -11,54 +11,50 @@ import {
   Post,
 } from '@nestjs/common';
 import { Car } from './car.entity';
+import { CarsService } from './cars.service';
 
 @Controller('cars')
 export class CarsController {
+  constructor(private readonly service: CarsService) {}
+
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  create(@Body() car: Car): Car {
-    console.log(car);
-    return car;
+  async create(@Body() car: Car): Promise<Car> {
+    return await this.service.create(car);
   }
 
   @Get()
   @HttpCode(HttpStatus.OK)
-  getAllCars(): Car[] {
-    const lanosBotle = new Car();
-    lanosBotle.brand = 'Daewoo';
-    lanosBotle.model = 'Lanos';
-    lanosBotle.color = 'green';
-    return [lanosBotle];
+  async getAllCars(): Promise<Car[]> {
+    return this.service.getAllActiveCars();
   }
 
   @Get(':id')
   @HttpCode(HttpStatus.OK)
-  getCarById(@Param('id', ParseIntPipe) id: number): Car {
-    const lanosBotle = new Car();
-    lanosBotle.brand = 'Daewoo';
-    lanosBotle.model = 'Lanos';
-    lanosBotle.color = 'green';
-    console.log(typeof id);
-    return lanosBotle;
+  async getCarById(@Param('id', ParseIntPipe) id: number): Promise<Car> {
+    return this.service.getActiveCarById(id);
   }
 
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  updateCarById(@Param('id', ParseIntPipe) id: number, @Body() car: Car): void {
-    console.log(`Updated car color ${car.color}, ${car.year} year, id ${id}`);
+  async updateCarById(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() car: Car,
+  ): Promise<void> {
+    await this.service.updateCarById(id, car);
   }
 
   @Delete(':id')
-  deleteCarById(@Param('id', ParseIntPipe) id: number): void {
-    console.log(`Removed car with id ${id}`);
+  async deleteCarById(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.service.deleteCarById(id);
   }
 
   @Patch(':id/set-owner/:userId')
   @HttpCode(HttpStatus.NO_CONTENT)
-  setOwner(
+  async setOwner(
     @Param('id', ParseIntPipe) id: number,
     @Param('userId', ParseIntPipe) userId: number,
-  ): void {
-    console.log(`Set new owner with id ${userId} for car with id ${id}`);
+  ): Promise<void> {
+    await this.service.setOwner(id, userId);
   }
 }

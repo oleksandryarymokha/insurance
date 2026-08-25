@@ -22,6 +22,8 @@ export class PoliciesRepository {
       },
       relations: {
         cars: true,
+        holder: true,
+        agent: true,
       },
     });
   }

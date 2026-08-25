@@ -1,10 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { CarsRepository } from './cars.repository';
 import { Car } from './car.entity';
+import { UsersService } from 'src/users/users.service';
 
 @Injectable()
 export class CarsService {
-  constructor(private readonly repository: CarsRepository) {}
+  constructor(
+    private readonly repository: CarsRepository,
+    private readonly usersServive: UsersService,
+  ) {}
 
   async create(car: Car): Promise<Car> {
     car.active = true;
@@ -27,5 +31,24 @@ export class CarsService {
     }
 
     return car;
+  }
+
+  async updateCarById(id: number, car: Car): Promise<void> {
+    const foundCar = await this.repository.findById(id);
+    if (foundCar) {
+      foundCar.color = car.color;
+      await this.repository.save(foundCar);
+    }
+  }
+
+  async deleteCarById(id): Promise<void> {
+    await this.repository.findById(id);
+  }
+
+  async setOwner(id: number, ownerId: number): Promise<void> {
+    const foundCar = await this.getActiveCarById(id);
+    const owner = await this.usersServive.getActiveUserById(ownerId);
+    foundCar.owner = owner;
+    await this.repository.save(foundCar);
   }
 }

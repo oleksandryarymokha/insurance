@@ -21,6 +21,16 @@ export class UsersService {
     return this.repository.findById(id);
   }
 
+  async getActiveUserById(id: number): Promise<User> {
+    const user: User | null = await this.repository.findById(id);
+
+    if (!user || !user.active) {
+      throw Error();
+    }
+
+    return user;
+  }
+
   async deleteUserById(id: number): Promise<void> {
     await this.repository.deleteById(id);
   }
