@@ -11,9 +11,6 @@ import {
   Post,
 } from '@nestjs/common';
 import { Policy } from './policy.entity';
-import { User } from '../users/user.entity';
-import { InsuranceType } from './enums/insurance-type.enum';
-import { Role } from '../users/enums/role.enum';
 import { PoliciesService } from './policies.service';
 
 /**
@@ -64,7 +61,7 @@ export class PoliciesController {
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  deleteUserById(@Param('id', ParseIntPipe) id: number): void {
-    console.log(`Deleted policy with id ${id}`);
+  async deleteUserById(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    await this.service.deleteById(id);
   }
 }

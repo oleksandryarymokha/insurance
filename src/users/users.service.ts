@@ -21,7 +21,23 @@ export class UsersService {
     return this.repository.findById(id);
   }
 
-  async deleteUserById(id): Promise<void> {
-    await this.deleteUserById(id);
+  async deleteUserById(id: number): Promise<void> {
+    await this.repository.deleteById(id);
+  }
+
+  async updateUserById(id: number, user: User): Promise<void> {
+    const foundUser = await this.repository.findById(id);
+    if (foundUser) {
+      foundUser.active = user.active;
+      await this.repository.save(foundUser);
+    }
+  }
+
+  async updateUserRoleById(id: number, role: Role): Promise<void> {
+    const foundUser = await this.repository.findById(id);
+    if (foundUser) {
+      foundUser.role = role;
+      await this.repository.save(foundUser);
+    }
   }
 }

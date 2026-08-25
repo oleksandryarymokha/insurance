@@ -40,48 +40,41 @@ export class UsersController {
   }
 
   @Get()
-  getUsers(): User[] {
-    // TODO: запросить у сервиса всех пользователей
-    const kolia = new User();
-    kolia.name = 'Николай';
-    kolia.email = 'kolia@mail.com';
-    kolia.role = Role.CUSTOMER;
-    return [kolia, new User()];
+  async getUsers(): Promise<User[]> {
+    return this.service.getAllActiveUsers();
   }
 
   // GET localhost:3000/users?id=7 -> @Query('id', ParseIntPipe)
   // GET localhost:3000/users/7 -> предпочтительный для id @Param('id', ParseIntPipe)
   @Get(':id')
-  getUserById(@Param('id', ParseIntPipe) id: number): User {
-    // TODO: запросить у сервиса всех пользователей
-    const kolia = new User();
-    kolia.name = 'Николай';
-    kolia.email = 'kolia@mail.com';
-    kolia.role = Role.CUSTOMER;
-    return kolia;
+  async getUserById(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<User | null> {
+    return this.service.getUserById(id);
   }
 
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  update(@Param('id', ParseIntPipe) id: number, @Body() user: User): void {
-    console.log(`Patched user with id ${id}`);
-    console.log(`New name ${user.name}`);
+  async update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() user: User,
+  ): Promise<void> {
+    await this.service.updateUserById(id, user);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  deleteUserById(@Param('id', ParseIntPipe) id: number): void {
-    console.log(`Deleted user with id ${id}`);
+  async deleteUserById(@Param('id', ParseIntPipe) id: number): Promise<void> {
+    return this.service.deleteUserById(id);
   }
 
   // PATCH localhost:3000/users/4/set-role/ADMIN
   @Patch(':id/set-role/:role')
   @HttpCode(HttpStatus.NO_CONTENT)
-  setRole(
+  async setRole(
     @Param('id', ParseIntPipe) id: number,
     @Param('role', new ParseEnumPipe(Role)) role: Role,
-  ): void {
-    console.log(`Id ${id}`);
-    console.log(`Role ${role}`);
+  ): Promise<void> {
+    await this.service.updateUserRoleById(id, role);
   }
 }
