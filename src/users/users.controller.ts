@@ -14,6 +14,7 @@ import {
 import { User } from './user.entity';
 import { Role } from './enums/role.enum';
 import { UsersService } from './users.service';
+import { UserDto } from './dto/user.dto';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -47,10 +48,8 @@ export class UsersController {
   // GET localhost:3000/users?id=7 -> @Query('id', ParseIntPipe)
   // GET localhost:3000/users/7 -> предпочтительный для id @Param('id', ParseIntPipe)
   @Get(':id')
-  async getUserById(
-    @Param('id', ParseIntPipe) id: number,
-  ): Promise<User | null> {
-    return this.service.getUserById(id);
+  async getUserById(@Param('id', ParseIntPipe) id: number): Promise<UserDto> {
+    return this.service.getActiveUserById(id);
   }
 
   @Patch(':id')
@@ -59,7 +58,7 @@ export class UsersController {
     @Param('id', ParseIntPipe) id: number,
     @Body() user: User,
   ): Promise<void> {
-    await this.service.updateUserById(id, user);
+    await this.service.restoreById(id, user);
   }
 
   @Delete(':id')
@@ -75,6 +74,6 @@ export class UsersController {
     @Param('id', ParseIntPipe) id: number,
     @Param('role', new ParseEnumPipe(Role)) role: Role,
   ): Promise<void> {
-    await this.service.updateUserRoleById(id, role);
+    await this.service.sestRoleById(id, role);
   }
 }

@@ -47,7 +47,7 @@ export class CarsService {
 
   async setOwner(id: number, ownerId: number): Promise<void> {
     const foundCar = await this.getActiveCarById(id);
-    const owner = await this.usersServive.getActiveUserById(ownerId);
+    const owner = await this.usersServive.getActiveEntityById(ownerId);
     foundCar.owner = owner;
     await this.repository.save(foundCar);
   }
