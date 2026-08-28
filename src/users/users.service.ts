@@ -4,6 +4,8 @@ import { User } from './user.entity';
 import { Role } from './enums/role.enum';
 import { UserDto } from './dto/user.dto';
 import { UsersMapper } from './dto/user.mapper';
+import { UserSaveDto } from './dto/user.save-dto';
+import { UserUpdateDto } from './dto/user.update-dto';
 
 @Injectable()
 export class UsersService {
@@ -12,14 +14,20 @@ export class UsersService {
     private readonly mapper: UsersMapper,
   ) {}
 
-  async create(user: User): Promise<User> {
-    user.role = Role.CUSTOMER;
-    user.active = true;
-    return this.repository.save(user);
+  async create(userSaveDto: UserSaveDto): Promise<UserDto> {
+    // метод получает дто
+    // но т.к. надо отдавать savedto
+    // а внутри надо работать с чистой сущньстью
+    const entity: User = this.mapper.mapDtoToEntity(userSaveDto);
+    entity.role = Role.CUSTOMER;
+    entity.active = true;
+    await this.repository.save(entity);
+    return this.mapper.mapEntityToDto(entity);
   }
 
-  async getAllActiveUsers(): Promise<User[]> {
-    return this.repository.findAllActive();
+  async getAllActiveUsers(): Promise<UserDto[]> {
+    const users: User[] = await this.repository.findAllActive();
+    return this.mapper.mapEntityListToDtoList(users);
   }
 
   async getActiveEntityById(id: number): Promise<User> {
@@ -41,10 +49,18 @@ export class UsersService {
     await this.repository.save(user);
   }
 
-  async restoreById(id: number, user: User): Promise<void> {
-    const foundUser = await this.repository.findById(id);
+  async updateById(id: number, userUpdateDto: UserUpdateDto): Promise<void> {
+    const foundUser: User | null = await this.repository.findById(id);
     if (foundUser) {
-      foundUser.active = user.active;
+      foundUser.name = userUpdateDto.newName;
+      await this.repository.save(foundUser);
+    }
+  }
+
+  async restoreById(id: number): Promise<void> {
+    const foundUser: User | null = await this.repository.findById(id);
+    if (foundUser) {
+      foundUser.active = true;
       await this.repository.save(foundUser);
     }
   }

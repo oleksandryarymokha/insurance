@@ -11,10 +11,11 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { User } from './user.entity';
 import { Role } from './enums/role.enum';
 import { UsersService } from './users.service';
 import { UserDto } from './dto/user.dto';
+import { UserSaveDto } from './dto/user.save-dto';
+import { UserUpdateDto } from './dto/user.update-dto';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -34,14 +35,14 @@ export class UsersController {
   constructor(private readonly service: UsersService) {}
 
   @Post()
-  async create(@Body() user: User): Promise<User | void> {
+  async create(@Body() userSaveDto: UserSaveDto): Promise<UserDto> {
     // TODO: принять тело запроса и извлечь данные
     // return user;
-    return await this.service.create(user);
+    return await this.service.create(userSaveDto);
   }
 
   @Get()
-  async getUsers(): Promise<User[]> {
+  async getUsers(): Promise<UserDto[]> {
     return this.service.getAllActiveUsers();
   }
 
@@ -56,9 +57,9 @@ export class UsersController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() user: User,
+    @Body() userUpdateDto: UserUpdateDto,
   ): Promise<void> {
-    await this.service.restoreById(id, user);
+    await this.service.updateById(id, userUpdateDto);
   }
 
   @Delete(':id')
