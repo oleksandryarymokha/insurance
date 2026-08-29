@@ -56,7 +56,7 @@ export class PoliciesService {
     carId: number,
   ): Promise<void> {
     const policy: Policy = await this.getActivePolicyById(policyId);
-    const car: Car = await this.carsService.getActiveCarById(carId);
+    const car: Car = await this.carsService.getActiveEntityById(carId);
 
     policy.cars.push(car);
     await this.repository.save(policy);

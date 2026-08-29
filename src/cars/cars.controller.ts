@@ -12,6 +12,8 @@ import {
 } from '@nestjs/common';
 import { Car } from './car.entity';
 import { CarsService } from './cars.service';
+import { CarDto } from './dto/car.dto';
+import { CarSaveDto } from './dto/car.save-dto';
 
 @Controller('cars')
 export class CarsController {
@@ -19,19 +21,19 @@ export class CarsController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  async create(@Body() car: Car): Promise<Car> {
+  async create(@Body() car: CarSaveDto): Promise<CarDto> {
     return await this.service.create(car);
   }
 
   @Get()
   @HttpCode(HttpStatus.OK)
-  async getAllCars(): Promise<Car[]> {
+  async getAllCars(): Promise<CarDto[]> {
     return this.service.getAllActiveCars();
   }
 
   @Get(':id')
   @HttpCode(HttpStatus.OK)
-  async getCarById(@Param('id', ParseIntPipe) id: number): Promise<Car> {
+  async getCarById(@Param('id', ParseIntPipe) id: number): Promise<CarDto> {
     return this.service.getActiveCarById(id);
   }
 
@@ -41,7 +43,7 @@ export class CarsController {
     @Param('id', ParseIntPipe) id: number,
     @Body() car: Car,
   ): Promise<void> {
-    await this.service.updateCarById(id, car);
+    await this.service.updateCarColorById(id, car);
   }
 
   @Delete(':id')

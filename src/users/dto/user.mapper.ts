@@ -7,7 +7,7 @@ import { UserSaveDto } from './user.save-dto';
 export class UsersMapper {
   mapEntityToDto(entity: User): UserDto {
     // на случай если передали пустую сущность по ошибке
-    // if (!entity) return null;
+    if (!entity) return new UserDto();
 
     const dto: UserDto = new UserDto();
     dto.id = entity.id;
