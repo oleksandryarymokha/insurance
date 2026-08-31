@@ -16,6 +16,7 @@ import { UsersService } from './users.service';
 import { UserDto } from './dto/user.dto';
 import { UserSaveDto } from './dto/user.save-dto';
 import { UserUpdateDto } from './dto/user.update-dto';
+import { ApiOkResponse } from '@nestjs/swagger';
 
 /**
  * СОЗДАНИЕ КОНТРОЛЛЕРА
@@ -35,6 +36,9 @@ export class UsersController {
   constructor(private readonly service: UsersService) {}
 
   @Post()
+  @ApiOkResponse({
+    type: UserDto,
+  })
   async create(@Body() userSaveDto: UserSaveDto): Promise<UserDto> {
     // TODO: принять тело запроса и извлечь данные
     // return user;
@@ -42,6 +46,10 @@ export class UsersController {
   }
 
   @Get()
+  @ApiOkResponse({
+    type: UserDto,
+    isArray: true,
+  })
   async getUsers(): Promise<UserDto[]> {
     return this.service.getAllActiveUsers();
   }
@@ -49,6 +57,9 @@ export class UsersController {
   // GET localhost:3000/users?id=7 -> @Query('id', ParseIntPipe)
   // GET localhost:3000/users/7 -> предпочтительный для id @Param('id', ParseIntPipe)
   @Get(':id')
+  @ApiOkResponse({
+    type: UserDto,
+  })
   async getUserById(@Param('id', ParseIntPipe) id: number): Promise<UserDto> {
     return this.service.getActiveUserById(id);
   }
@@ -63,6 +74,9 @@ export class UsersController {
   }
 
   @Delete(':id')
+  @ApiOkResponse({
+    type: 'void',
+  })
   @HttpCode(HttpStatus.NO_CONTENT)
   async deleteUserById(@Param('id', ParseIntPipe) id: number): Promise<void> {
     return this.service.deleteUserById(id);
